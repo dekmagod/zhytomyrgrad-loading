@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Житомирград</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0814; font-family: "Segoe UI", Arial, sans-serif; }
+  #bg { position: fixed; inset: 0; background: #0b0814 url("banner.jpg") center / cover no-repeat; }
+  #bar-wrap { position: fixed; left: 6%; right: 6%; bottom: 5%; }
+  #status { color: #e8e2ff; font-size: 18px; margin-bottom: 8px; text-shadow: 0 1px 4px #000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #bar { height: 10px; background: rgba(255,255,255,0.12); border-radius: 5px; overflow: hidden; }
+  #fill { height: 100%; width: 0%; background: linear-gradient(90deg, #6a3df0, #b48cff); border-radius: 5px; transition: width .3s; }
+  #pct { position: absolute; right: 0; top: 0; color: #cbb8ff; font-size: 18px; text-shadow: 0 1px 4px #000; }
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<div id="bar-wrap">
+  <div id="status">Підключення до Житомирграду...</div>
+  <div id="pct"></div>
+  <div id="bar"><div id="fill"></div></div>
+</div>
+<script>
+  // Функции, которые вызывает Garry's Mod во время загрузки
+  var total = 0, needed = 0;
+  function el(id) { return document.getElementById(id); }
+  function update() {
+    if (total > 0) {
+      var p = Math.max(0, Math.min(100, Math.round((total - needed) / total * 100)));
+      el("fill").style.width = p + "%";
+      el("pct").textContent = p + "%";
+    }
+  }
+  function GameDetails(servername, serverurl, mapname) { el("status").textContent = "Завантаження карти " + mapname + "..."; }
+  function SetFilesTotal(t) { total = t; update(); }
+  function SetFilesNeeded(n) { needed = n; update(); }
+  function DownloadingFile(f) { el("status").textContent = "Завантаження: " + f; }
+  function SetStatusChanged(s) { el("status").textContent = s; }
+</script>
+</body>
+</html>
